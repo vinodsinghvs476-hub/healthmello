@@ -15,7 +15,7 @@ export async function POST(request){
   if(!['contact','comment'].includes(kind))return NextResponse.json({error:'Invalid request.'},{status:400});
   if(!name||!email||!message||!/^\S+@\S+\.\S+$/.test(email))return NextResponse.json({error:'Please complete all required fields with a valid email.'},{status:400});
   if(kind==='contact'&&(!topic||!subject||message.length<10))return NextResponse.json({error:'Please add an enquiry type, subject and a little more detail.'},{status:400});
-  if(kind==='comment&&(!article||message.length<3))return NextResponse.json({error:'Please add your comment.'},{status:400});
+  if(kind==='comment'&&(!article||message.length<3))return NextResponse.json({error:'Please add your comment.'},{status:400});
   const apiKey=process.env.RESEND_API_KEY;
   const inbox=process.env.CONTACT_EMAIL;
   const from=process.env.RESEND_FROM_EMAIL;
