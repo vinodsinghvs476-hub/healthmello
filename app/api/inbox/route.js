@@ -4,6 +4,7 @@ const clean=(v,max)=>String(v||'').trim().slice(0,max);
 export async function POST(request){
  try{
   const form=await request.formData();
+  if(clean(form.get('website'),200)) return NextResponse.json({ok:true},{status:200});
   const kind=clean(form.get('kind'),20);
   const name=clean(form.get('name'),90);
   const email=clean(form.get('email'),180);
