@@ -57,11 +57,11 @@ export async function POST(request) {
         access: 'private',
         addRandomSuffix: false,
       });
-      await del(pending.pathname, {access: 'private'});
+      await del(pending.pathname);
       return page('Comment approved', 'The comment is now published on its article page.');
     }
 
-    await del(pending.pathname, {access: 'private'});
+    await del(pending.pathname);
     return page('Comment rejected', 'The comment was rejected and will not appear on the website.');
   } catch (error) {
     console.error('Comment moderation error', error);
