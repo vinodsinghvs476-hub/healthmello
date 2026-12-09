@@ -134,7 +134,7 @@ export async function POST(request) {
       const detail = await response.text();
       console.error('Resend error', detail);
       if (pendingPath) {
-        try { await del(pendingPath, {access: 'private'}); } catch (cleanupError) { console.error('Pending comment cleanup error', cleanupError); }
+        try { await del(pendingPath); } catch (cleanupError) { console.error('Pending comment cleanup error', cleanupError); }
       }
       return NextResponse.json({error: 'We could not send your message right now. Please try again later.'}, {status: 502});
     }
@@ -143,7 +143,7 @@ export async function POST(request) {
   } catch (error) {
     console.error('Inbox route error', error);
     if (pendingPath) {
-      try { await del(pendingPath, {access: 'private'}); } catch (cleanupError) { console.error('Pending comment cleanup error', cleanupError); }
+      try { await del(pendingPath); } catch (cleanupError) { console.error('Pending comment cleanup error', cleanupError); }
     }
     return NextResponse.json({error: 'Something went wrong. Please try again.'}, {status: 500});
   }
