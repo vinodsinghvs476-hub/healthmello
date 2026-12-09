@@ -1,0 +1,3 @@
+const base = process.env.NEXT_PUBLIC_SITE_URL || 'https://healthmello.vercel.app';
+const paths=['','articles','qa','health','nutrition','recipes','fitness','reviews','buying-guides','about','contact','editorial-policy','medical-review','privacy-policy','terms','disclaimer','affiliate-disclosure','cookie-policy','accessibility','articles/healthy-morning-habits','articles/balanced-plate','articles/high-protein-breakfast'];
+export default function sitemap(){return paths.map(path=>({url:base+'/'+path,lastModified:new Date(),changeFrequency:path===''?'weekly':'monthly',priority:path===''?1:path.startsWith('articles/')?.75:.6}));}
