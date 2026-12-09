@@ -9,13 +9,14 @@ export default function ContactForm() {
     event.preventDefault();
     setBusy(true);
     setStatus('');
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     form.set('kind', 'contact');
     try {
       const response = await fetch('/api/inbox', {method: 'POST', body: form});
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Your message could not be sent.');
-      event.currentTarget.reset();
+      formElement.reset();
       setStatus('Thanks for reaching out! Your message has been sent to the HealthMello team.');
     } catch (error) {
       setStatus(error.message || 'Something went wrong. Please try again later.');
@@ -27,6 +28,10 @@ export default function ContactForm() {
   return (
     <form className="hm-form" onSubmit={submit}>
       <div className="form-grid">
+        <div aria-hidden="true" style={{position:"absolute",left:"-10000px",width:1,height:1,overflow:"hidden"}}>
+          <label htmlFor="contact-website">Leave this field empty</label>
+          <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
+        </div>
         <div className="field">
           <label htmlFor="contact-name">Your name</label>
           <input id="contact-name" name="name" required maxLength={90} autoComplete="name" placeholder="Your name" />
